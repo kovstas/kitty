@@ -186,6 +186,9 @@ class CwdRequest:
             if ssh_kitten_cmdline:
                 run_shell = argv[0] == resolved_shell(get_options())[0]
                 server_args = [] if run_shell else list(argv)
+                if server_args:
+                    import shlex
+                    server_args = ['sh', '-lc', 'exec ' + shlex.join(server_args)]
                 from kittens.ssh.utils import set_cwd_in_cmdline, set_env_in_cmdline, set_server_args_in_cmdline
                 if ssh_kitten_cmdline and ssh_kitten_cmdline[0] == 'kitten':
                     ssh_kitten_cmdline[0] = kitten_exe()

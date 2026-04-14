@@ -754,9 +754,10 @@ def _launch(
                             x = str(screen.visual_line(screen.lines - 1) or '')
             final_cmd.append(x)
         if rc_from_window is None and final_cmd:
-            exe = which(final_cmd[0])
-            if exe:
-                final_cmd[0] = exe
+            if not (kw.get('cwd_from') and source_window and source_window.ssh_kitten_cmdline()):
+                exe = which(final_cmd[0])
+                if exe:
+                    final_cmd[0] = exe
         kw['cmd'] = final_cmd
     if force_window_launch and opts.type not in non_window_launch_types:
         opts.type = 'window'
